@@ -51,6 +51,7 @@ dialog .fila{margin-top:14px}
   <section id="v-precios">
     <div class="filtros">
       <input id="q" type="search" placeholder="Buscar: 151, caos creciente…" aria-label="Buscar" style="grid-column:1/-1">
+      <select id="exp" aria-label="Expansión" style="grid-column:1/-1"><option value="">Todas las expansiones</option></select>
       <select id="tipo" aria-label="Tipo"></select>
       <select id="idioma" aria-label="Idioma"></select>
       <select id="tienda" aria-label="Tienda"><option value="">Todas las tiendas</option></select>
@@ -64,6 +65,13 @@ dialog .fila{margin-top:14px}
     <button id="mas" style="width:100%" hidden>Ver más</button>
   </section>
   <section id="v-avisos" hidden>
+    <h2>Bajadas automáticas</h2>
+    <div class="caja">
+      <p class="s" style="margin-top:0">Te avisa si cualquier caja, ETB, bundle, blister, lata, colección o mazo disponible baja respecto a su precio más alto de los últimos 14 días.</p>
+      <div class="filtros"><select id="bpct" aria-label="Cuánto tiene que bajar"><option value="0">Desactivado</option><option value="10">10 % o más</option><option value="15">15 % o más</option><option value="20">20 % o más</option><option value="30">30 % o más</option></select>
+      <select id="bidi" aria-label="Idioma de las bajadas"></select></div>
+      <div class="fila"><small id="bestado"></small><button class="p" id="bguarda">Guardar</button></div>
+    </div>
     <h2>Mis avisos</h2>
     <div id="avisos"></div>
     <p class="s">Se comprueban cada 3 horas, y también al guardar un aviso. Solo avisan de productos disponibles. El límite se compara con el precio del producto, sin envío.</p>
@@ -110,15 +118,16 @@ let reloj;function msg(t){$('msg').textContent=t;$('msg').hidden=false;clearTime
 const nomTienda=id=>(datos.tiendas.find(t=>t.id===id)||{}).nombre||id;
 
 function rellena(id,todos,o){$(id).append(new Option(todos,''));for(const k in o)$(id).append(new Option(o[k],k))}
-rellena('tipo','Todos los tipos',TIPOS);rellena('idioma','Todos los idiomas',IDIOMAS);
+rellena('tipo','Todo menos sobres sueltos',TIPOS);rellena('idioma','Todos los idiomas',IDIOMAS);rellena('bidi','Todos los idiomas',IDIOMAS);
+const nomExp=id=>((datos.expansiones||[]).find(x=>x.id===id)||{}).nombre||id;
 
 // Cuántos sobres trae, solo si el nombre lo dice o es fijo. Si no se sabe, 0.
 function cuentaSobres(p){
   if(p.tipo==="mazo"||/\b3 cartas\b/.test(p.n))return 0; // los minisobres de 3 cartas no son comparables
-  if(/\(sobre\b[^)]*\)$/.test(p.n))return 1; // opción "Sobre" dentro de la ficha de una caja
+  if(/\((?:sobres?\b[^)]*|pack)\)$/.test(p.n))return 1; // opción "Sobre" dentro de la ficha de una caja
   const n=p.n,m=n.match(/\b(\d+) ?(?:sobres?|packs?|boosters)\b/);
   if(m&&(+m[1]>0&&+m[1]<=40||n.startsWith("case "+m[1]))){const g=n.match(/\+ ?(\d+) de regalo/);return +m[1]+(g?+g[1]:0)}
-  if(/\bcases?\b|\b\d+ (?:cajas|bundles|etbs?|blisters|(?:mini )?latas)\b/.test(n))return 0;
+  if(/\bcases?\b|\b\d+ (?:cajas|bundles|etbs?|blisters|unidades|(?:mini )?latas)\b/.test(n))return 0;
   if(p.tipo==="bundle")return 6;
   if(p.tipo==="blister"){if(/triple|(?:blister|pack) de 3\b/.test(n))return 3;if(/\bdoble\b/.test(n))return 2;return /^sobre\b/.test(n)?1:0}
   return p.tipo==="sobre"&&/\bsobre\b/.test(n)&&!/^pack/.test(n)?1:0;
@@ -127,21 +136,22 @@ function prepara(p){
   p.n=normal(p.nombre);
   p.sobres=cuentaSobres(p);p.porSobre=p.sobres?p.precio/p.sobres:0;
   const e=(datos.tiendas.find(t=>t.id===p.tienda)||{}).envio;
-  if(e){p.porte=p.precio>=e.gratis?0:e.coste;p.total=p.precio+p.porte;p.desde=e.desde&&p.porte>0}
+  if(e&&(e.coste||p.precio>=e.gratis)){p.porte=p.precio>=e.gratis?0:e.coste;p.total=p.precio+p.porte;p.desde=e.desde&&p.porte>0}
   const h=String(p.h||'').split(',').filter(Boolean).map(x=>x.split(':').map(Number));
   p.min=Math.min(p.precio,...h.map(x=>x[1]));p.cambios=h.length;
   const a=h[h.length-2],b=h[h.length-1];
   if(a&&b[1]<a[1]){p.antes=a[1];p.bajo=b[0]}
 }
-function cumple(p,f){return (!f.tipo||p.tipo===f.tipo)&&(!f.idioma||p.idioma===f.idioma)&&(!f.tienda||p.tienda===f.tienda)&&normal(f.texto).split(/\s+/).every(w=>p.n.includes(w))}
-const filtro=()=>({texto:$('q').value.trim(),tipo:$('tipo').value,idioma:$('idioma').value,tienda:$('tienda').value});
+// Sin tipo elegido no entran los sobres sueltos. actualizar.ps1 aplica la misma regla a los avisos.
+function cumple(p,f){return (f.tipo?p.tipo===f.tipo:p.tipo!=="sobre")&&(!f.exp||p.exp===f.exp)&&(!f.idioma||p.idioma===f.idioma)&&(!f.tienda||p.tienda===f.tienda)&&normal(f.texto).split(/\s+/).every(w=>p.n.includes(w))}
+const filtro=()=>({texto:$('q').value.trim(),exp:$('exp').value,tipo:$('tipo').value,idioma:$('idioma').value,tienda:$('tienda').value});
 
 // Tiendas que no dejan leer precios: solo se abre su buscador.
 const FUERA={'Amazon':'https://www.amazon.es/s?k=','El Corte Inglés':'https://www.elcorteingles.es/search-nwx/?s=','Carrefour':'https://www.carrefour.es/?query='};
 const PALABRA={caja:'caja sobres',etb:'caja entrenador elite',bundle:'booster bundle',blister:'blister',sobre:'sobre',lata:'lata',coleccion:'caja coleccion',mazo:'mazo'};
 function pintaFuera(f){
-  $('fuera').hidden=!f.texto&&!f.tipo;
-  const b=[normal(f.texto).includes('pokemon')?'':'pokemon',f.texto,PALABRA[f.tipo]].filter(Boolean).join(' ');
+  $('fuera').hidden=!f.texto&&!f.tipo&&!f.exp;
+  const b=[normal(f.texto).includes('pokemon')?'':'pokemon',f.exp&&nomExp(f.exp).replace(/ [\/(].*/,''),f.texto,PALABRA[f.tipo]].filter(Boolean).join(' ');
   $('enlaces').replaceChildren(...Object.keys(FUERA).map(n=>{const a=el('a',n);a.href=FUERA[n]+encodeURIComponent(b);a.target='_blank';a.rel='noopener noreferrer';return a}));
 }
 function pinta(){
@@ -152,7 +162,7 @@ function pinta(){
   $('n').textContent=`${r.length} productos`;
   $('lista').replaceChildren(...r.slice(0,limite).map(ficha));
   if(!r.length)$('lista').append(el('p',o==='bajada'?'Todavía no hay bajadas registradas con estos filtros.':'Nada con estos filtros. Prueba a quitar «Solo disponibles».','s'));
-  const nota={envio:'Envío a península comprando solo ese producto. Las tiendas que no publican su tarifa salen al final.',sobre:'Solo salen los productos que indican cuántos sobres traen. Compara dentro del mismo idioma: los sobres japoneses, coreanos y chinos suelen traer menos cartas.'}[o];
+  const nota={envio:'Envío a península comprando solo ese producto. Los productos sin tarifa conocida salen al final.',sobre:'Solo salen los productos que indican cuántos sobres traen. Compara dentro del mismo idioma: los sobres japoneses, coreanos y chinos suelen traer menos cartas.'}[o];
   $('nota').hidden=!nota;$('nota').textContent=nota||'';
   $('mas').hidden=r.length<=limite;
 }
@@ -174,10 +184,12 @@ function ficha(p){
 }
 function describe(a){
   if(a.producto)return a.nombre||a.producto;
-  return [a.texto&&`«${a.texto}»`,TIPOS[a.tipo],IDIOMAS[a.idioma],a.tienda&&nomTienda(a.tienda)].filter(Boolean).join(' · ');
+  return [a.exp&&nomExp(a.exp),a.texto&&`«${a.texto}»`,TIPOS[a.tipo],IDIOMAS[a.idioma],a.tienda&&nomTienda(a.tienda)].filter(Boolean).join(' · ');
 }
 function pintaAvisos(){
-  $('avisos').replaceChildren(...alertas.map(a=>{
+  const bj=alertas.find(a=>a.bajada),mios=alertas.filter(a=>!a.bajada);
+  $('bpct').value=bj?String(bj.bajada):'0';$('bidi').value=bj&&bj.idioma||'';$('bestado').textContent=bj?'Activado':'Desactivado';
+  $('avisos').replaceChildren(...mios.map(a=>{
     const d=el('div',null,'caja'),cab=el('div',null,'fila');
     const x=datos.productos.filter(p=>p.hay&&(a.producto?p.id===a.producto:cumple(p,a))).sort((x,y)=>x.precio-y.precio)[0];
     cab.append(el('strong','Hasta '+euro(a.max)));
@@ -189,18 +201,18 @@ function pintaAvisos(){
     else s.textContent='Ahora mismo no está disponible';
     d.append(s);return d;
   }));
-  if(!alertas.length)$('avisos').append(el('p','Aún no tienes avisos. En Precios, pulsa «Avisarme» en un producto, o busca algo y crea un aviso para todas las tiendas.','s'));
+  if(!mios.length)$('avisos').append(el('p','Aún no tienes avisos. En Precios, pulsa «Avisarme» en un producto, o busca algo y crea un aviso para todas las tiendas.','s'));
 }
 function pintaAjustes(){
   $('estadoClave').textContent=clave()?'Hay una clave guardada en este móvil.':'Todavía no hay clave: puedes ver precios, pero no guardar avisos.';
-  $('tiendas').replaceChildren(...datos.tiendas.map(t=>{const d=el('div',null,'caja');d.append(el('strong',t.nombre),el('div',`Leída ${hace(t.leida)}`,'s'));const e=t.envio;d.append(el('div',e?`Envío a península: ${e.desde?'desde ':''}${euro(e.coste)}, gratis desde ${euro(e.gratis)}${e.minimo?`. Pedido mínimo: ${euro(e.minimo)}`:''}`:'Envío: no publica una tarifa fija','s'));if(t.error)d.append(el('div','La última lectura falló: '+t.error,'s mal'));return d}));
+  $('tiendas').replaceChildren(...datos.tiendas.map(t=>{const d=el('div',null,'caja');d.append(el('strong',t.nombre),el('div',`Leída ${hace(t.leida)}`,'s'));const e=t.envio;d.append(el('div',e?`Envío a península: ${[e.coste?(e.desde?'desde ':'')+euro(e.coste):'consulta la tarifa',e.gratis&&'gratis desde '+euro(e.gratis)].filter(Boolean).join(', ')}${e.minimo?`. Pedido mínimo: ${euro(e.minimo)}`:''}`:'Envío: consúltalo en la tienda','s'));if(t.error)d.append(el('div','La última lectura falló: '+t.error,'s mal'));return d}));
 }
 
 function abre(a,precio){
   if(!clave()){ve('ajustes');msg('Primero guarda aquí tu clave de GitHub');return}
   pendiente=a;$('dque').textContent=describe(a);$('derr').textContent='';$('dmax').value=precio?String(precio).replace('.',','):'';$('dlg').showModal();$('dmax').select();
 }
-$('avisoBusca').onclick=()=>{const f=filtro();if(!f.texto&&!f.tipo){msg('Escribe algo en el buscador o elige un tipo');return}
+$('avisoBusca').onclick=()=>{const f=filtro();if(!f.texto&&!f.tipo&&!f.exp){msg('Escribe algo en el buscador, o elige una expansión o un tipo');return}
   const m=datos.productos.filter(p=>p.hay&&cumple(p,f)).map(p=>p.precio);abre(f,m.length?Math.min(...m):0)};
 $('dno').onclick=()=>$('dlg').close();
 $('fdlg').onsubmit=async e=>{
@@ -213,6 +225,13 @@ $('fdlg').onsubmit=async e=>{
   $('dsi').disabled=false;
 };
 
+$('bguarda').onclick=async()=>{
+  if(!clave()){ve('ajustes');msg('Primero guarda aquí tu clave de GitHub');return}
+  const b=Number($('bpct').value),idioma=$('bidi').value;$('bguarda').disabled=true;
+  try{await guarda(l=>[...l.filter(a=>!a.bajada),...(b?[{id:'bajadas-'+b+'-'+(idioma||'todos'),bajada:b,idioma}]:[])]);msg(b?'Aviso de bajadas activado':'Aviso de bajadas desactivado')}
+  catch(x){msg(x.message)}
+  $('bguarda').disabled=false;
+};
 async function api(op={}){
   let r;try{r=await fetch(API,{cache:'no-store',...op,headers:{Authorization:'Bearer '+clave(),Accept:'application/vnd.github+json'}})}catch{throw Error('Sin conexión con GitHub')}
   if(r.status===401)throw Error('GitHub no acepta la clave: puede haber caducado');
@@ -241,7 +260,7 @@ $('borraClave').onclick=()=>{try{localStorage.removeItem('clave')}catch{}pintaAj
 function ve(v){for(const x of ['precios','avisos','ajustes'])$('v-'+x).hidden=x!==v;
   document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ve(b.dataset.v));
-for(const id of ['q','tipo','idioma','tienda','orden','hay'])$(id).addEventListener('input',()=>{limite=50;pinta()});
+for(const id of ['q','exp','tipo','idioma','tienda','orden','hay'])$(id).addEventListener('input',()=>{limite=50;pinta()});
 $('mas').onclick=()=>{limite+=50;pinta()};
 
 async function carga(){
@@ -251,6 +270,10 @@ async function carga(){
     const viejo=Date.now()/1000-datos.actualizado>43200;
     $('cuando').textContent=(viejo?'Ojo, sin actualizar: ':'Actualizado ')+hace(datos.actualizado);$('cuando').className=viejo?'mal':'';
     const t=$('tienda').value;$('tienda').length=1;datos.tiendas.forEach(x=>$('tienda').append(new Option(x.nombre,x.id)));$('tienda').value=t;
+    const ex=$('exp').value,cu={};$('exp').length=1;$('exp').querySelectorAll('optgroup').forEach(g=>g.remove());
+    datos.productos.forEach(p=>{if(p.exp){cu[p.exp]=cu[p.exp]||0;if(p.hay&&p.tipo!=='sobre')cu[p.exp]++}});
+    for(const [g,n] of [['int','Español e inglés'],['asia','Japonés, coreano y chino']]){const og=el('optgroup');og.label=n;(datos.expansiones||[]).filter(x=>x.grupo===g&&x.id in cu).forEach(x=>og.append(new Option(`${x.nombre} (${cu[x.id]})`,x.id)));$('exp').append(og)}
+    $('exp').value=ex;
   }catch{$('cuando').textContent='No se han podido cargar los precios';$('cuando').className='mal'}
   try{alertas=enGit&&clave()?(await leeAvisos()).lista:await(await fetch(RAW+'datos/alertas.json',{cache:'no-cache'})).json()}catch(e){if(clave())msg(e.message)}
   pinta();pintaAvisos();pintaAjustes();
@@ -258,6 +281,7 @@ async function carga(){
 carga();
 let ultima=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ultima>600000){ultima=Date.now();carga()}});
+if(location.hash==='#bajadas')$('orden').value='bajada';
 if(location.hash)ve(({'#avisos':'avisos','#ajustes':'ajustes'})[location.hash]||'precios');
 </script>
 </body>

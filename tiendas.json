@@ -8,5 +8,21 @@
     "envio": { "coste": 4.95, "gratis": 200 } },
   { "id": "toyplanet", "nombre": "Toy Planet", "plataforma": "shopify", "url": "https://www.toyplanet.com", "colecciones": ["cartas-y-sobres-coleccionables"], "filtro": "pokemon", "idioma": "espanol",
     "envio": { "coste": 4.95, "gratis": 50, "minimo": 10 } },
-  { "id": "mundodistorsion", "nombre": "Mundo Distorsión", "plataforma": "woocommerce", "url": "https://mundodistorsion.es", "categoria": 20 }
+  { "id": "mundodistorsion", "nombre": "Mundo Distorsión", "plataforma": "woocommerce", "url": "https://mundodistorsion.es", "categoria": 20 },
+  { "id": "supercollectors", "nombre": "SuperCollectors", "plataforma": "woocommerce", "url": "https://www.supercollectors.es", "categoria": 135 },
+  { "id": "gracianocards", "nombre": "Gracianocards", "plataforma": "woocommerce", "url": "https://gracianocards.com", "categoria": 134,
+    "envio": { "coste": 4.90, "gratis": 150 } },
+  { "id": "odisseygames", "nombre": "OdisseyGames", "plataforma": "woocommerce", "url": "https://odisseygames.com", "categoria": 210,
+    "envio": { "coste": 4.99 } },
+  { "id": "jjcollection", "nombre": "JJCollection", "plataforma": "shopify", "url": "https://www.jjcollection.es", "colecciones": ["pokemon-tcg-atrapalos-todos"],
+    "envio": { "gratis": 150 } },
+  { "id": "factorycards", "nombre": "Factory Cards", "plataforma": "shopify", "url": "https://factorycardstcg.com", "colecciones": ["comprarcartaspokemon"],
+    "envio": { "coste": 5, "gratis": 200 } },
+  { "id": "pokezilla", "nombre": "Pokezilla", "plataforma": "shopify", "url": "https://pokezilla.com", "colecciones": ["cajas-etb", "booster-boxes", "pokemon-japon", "booster-packs", "sobres", "elite-trainer-boxes", "blister"],
+    "envio": { "gratis": 250 } },
+  { "id": "pokedealtcg", "nombre": "PokeDealTCG", "plataforma": "shopify", "url": "https://www.pokedealtcg.es", "colecciones": ["booster-boxes", "elite-trainer-boxes", "booster-bundle", "blister", "pokemon-japones", "pokemon-coreano"] },
+  { "id": "centraltcg", "nombre": "Central TCG", "plataforma": "shopify", "url": "https://centraltcg.com", "colecciones": ["novedades-pokemon-tcg", "cajas-y-elite-trainer-box-pokemon", "pokemon-espanol", "pokemon-japones", "pokemon-coreano", "sobres-pokemon-tcg", "pokemon-ingles"],
+    "envio": { "gratis": 150 } },
+  { "id": "frikimon", "nombre": "Frikimon", "plataforma": "woocommerce", "url": "https://frikimon.es", "categoria": 12060, "filtro": "pokemon",
+    "envio": { "coste": 3.99, "gratis": 200 } }
 ]
