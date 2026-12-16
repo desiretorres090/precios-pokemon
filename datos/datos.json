@@ -1,9 +1,9 @@
-{"actualizado":1797414932,"tiendas":[
-{"id":"pokemillon","nombre":"Pokemillon","url":"https://www.pokemillon.com","leida":1797414932,"error":"","envio":{"coste":3.9,"gratis":180,"desde":true}},
-{"id":"tigercards","nombre":"Tiger Cards","url":"https://www.tigercards.es","leida":1797414932,"error":"","envio":{"coste":4.95,"gratis":125}},
-{"id":"latiendadelascartas","nombre":"La Tienda de las Cartas","url":"https://latiendadelascartas.com","leida":1797414932,"error":"","envio":null},
-{"id":"cardzone","nombre":"CardZone","url":"https://www.cardzone.es","leida":1797414932,"error":"","envio":{"coste":4.95,"gratis":200}},
-{"id":"toyplanet","nombre":"Toy Planet","url":"https://www.toyplanet.com","leida":1797414932,"error":"","envio":{"coste":4.95,"gratis":50,"minimo":10}},
+{"actualizado":1797416264,"tiendas":[
+{"id":"pokemillon","nombre":"Pokemillon","url":"https://www.pokemillon.com","leida":1797416264,"error":"","envio":{"coste":3.9,"gratis":180,"desde":true}},
+{"id":"tigercards","nombre":"Tiger Cards","url":"https://www.tigercards.es","leida":1797416264,"error":"","envio":{"coste":4.95,"gratis":125}},
+{"id":"latiendadelascartas","nombre":"La Tienda de las Cartas","url":"https://latiendadelascartas.com","leida":1797416264,"error":"","envio":null},
+{"id":"cardzone","nombre":"CardZone","url":"https://www.cardzone.es","leida":1797416264,"error":"","envio":{"coste":4.95,"gratis":200}},
+{"id":"toyplanet","nombre":"Toy Planet","url":"https://www.toyplanet.com","leida":1797416264,"error":"","envio":{"coste":4.95,"gratis":50,"minimo":10}},
 {"id":"mundodistorsion","nombre":"Mundo Distorsión","url":"https://mundodistorsion.es","leida":1797410285,"error":"Response status code does not indicate success: 403 (Forbidden).","envio":null}
 ],"productos":[
 {"id":"cardzone-43549797777646","tienda":"cardzone","nombre":"Caja de Entrenador Elite Astral Radiance - Ingles","tipo":"etb","idioma":"ingles","precio":64.95,"hay":false,"url":"https://www.cardzone.es/products/caja-de-entrenador-elite-astral-radiance-ingles","img":"https://cdn.shopify.com/s/files/1/0654/3242/0590/files/siguemeeninstagram_1920x1920px_-2025-02-28T135034.325.png?v=1740747054&width=200","h":"1797408403:64.95"},
