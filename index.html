@@ -7,62 +7,113 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-192.png">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#1b1f4d">
 <style>
-:root{color-scheme:light dark;--f:#f3f5f1;--c:#fff;--t:#18211b;--s:#5c685f;--b:#d6ddd5;--v:#14653a;--vt:#fff;--r:#a53125}
-@media(prefers-color-scheme:dark){:root{--f:#101512;--c:#1a211c;--t:#e9efe9;--s:#9dab9f;--b:#323d35;--v:#6fd394;--vt:#0c2616;--r:#ff9a8c}}
+:root{color-scheme:light dark;
+  --f:#eceef7;--c:#fff;--t:#171a3a;--s:#596080;--b:#d3d7ea;--v:#2c3390;--vt:#fff;--r:#b02a37;--ok:#146c43;--campo:#fff;
+  --noche:#1b1f4d;--sol:#ffd23f;
+  --foil:linear-gradient(115deg,#ff9ecb,#ffd98a 22%,#b6f5c0 42%,#8fdcff 62%,#c3a6ff 82%,#ff9ecb)}
+@media(prefers-color-scheme:dark){:root{--f:#0f1128;--c:#1a1d40;--t:#eef0ff;--s:#a6add2;--b:#30356a;--v:#ffd23f;--vt:#1b1f4d;--r:#ff9aa5;--ok:#7be0a8;--campo:#1a1d40;--noche:#171a42}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--f);color:var(--t);font:16px/1.4 system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header,main{max-width:680px;margin:auto;padding:0 14px}
-header{padding-top:calc(14px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-h1{font-size:1.3rem;margin:0}h2{font-size:1.05rem;margin:20px 0 8px}
-small,.s{color:var(--s);font-size:.85rem}
-input,select,button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--b);border-radius:9px;background:var(--c);padding:8px 11px;max-width:100%}
-input:not([type=checkbox]){width:100%}
-button{cursor:pointer}button.p{background:var(--v);color:var(--vt);border-color:var(--v);font-weight:600}
+body{margin:0;background:var(--f);color:var(--t);font:16px/1.4 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main,.tope{max-width:760px;margin:auto;padding:0 14px}
+header{background:var(--noche);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 18px;position:relative}
+header::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--foil)}
+.tope{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:1.55rem;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0}
+h1 b{color:var(--sol);font-weight:inherit}
+header small{color:#c5caf0;text-align:right}header small.mal{color:#ffb3bb}
+h2{font-size:1.15rem;font-weight:750;margin:24px 0 8px}
+small,.s{color:var(--s);font-size:.84rem}
+input,select,button{font:inherit;color:inherit;min-height:46px;border:1px solid var(--b);border-radius:12px;background:var(--campo);padding:8px 13px;max-width:100%}
+input:not([type=checkbox]),.filtros select{width:100%}
+input::placeholder{color:var(--s);opacity:1}
+button{cursor:pointer;font-weight:600}button:active{transform:scale(.98)}button:disabled{opacity:.55}
+button.p{background:var(--v);color:var(--vt);border-color:var(--v);font-weight:700}
+.ancho{width:100%}
 :focus-visible{outline:3px solid var(--v);outline-offset:2px}
-.filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.filtros select{width:100%}
-.chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--v)}
+svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.filtros .todo{grid-column:1/-1}
+.chips{display:flex;gap:7px;overflow-x:auto;margin:0 -14px;padding:4px 14px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{display:flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:99px;white-space:nowrap;flex:none}
+.chips button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--k)}
+.chips button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.chips button[aria-pressed=true]::before{background:#fff}
+.chips button[data-t=""]::before{display:none}
+.chips button[data-t=""][aria-pressed=true]{color:var(--vt)}
+[data-t=""]{--k:var(--v)}[data-t=caja]{--k:#c23f0b}[data-t=etb]{--k:#8f6400}[data-t=bundle]{--k:#237032}[data-t=blister]{--k:#1767b0}
+[data-t=lata]{--k:#566178}[data-t=coleccion]{--k:#9030a8}[data-t=mazo]{--k:#80522a}[data-t=sobre]{--k:#087575}
+details{margin:0 0 10px}
+summary{display:inline-flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;font-weight:600;color:var(--v);list-style:none;border-radius:8px}
+summary::-webkit-details-marker{display:none}
+details .filtros{margin:4px 0}
+.chk{display:flex;align-items:center;gap:9px;min-height:44px}.chk input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--v)}
 .fila{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:11px;background:var(--c);border:1px solid var(--b);border-radius:11px;padding:10px;margin:8px 0}
-.item img,.hueco{width:64px;height:64px;object-fit:contain;border-radius:6px;background:#fff}
-.item a{color:inherit;font-weight:550;text-decoration:none;overflow-wrap:anywhere}.item a:hover{text-decoration:underline}
-.der{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:6px}
-.precio{font-size:1.1rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.no .precio{color:var(--s)}.no img{opacity:.5}
+#n{font-weight:700;font-size:1rem;color:var(--t)}
+#avisoBusca,.item button{display:flex;align-items:center;justify-content:center;gap:7px}
+#avisoBusca{margin-top:10px}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px;margin:12px 0}
+#lista>p{grid-column:1/-1;text-align:center;padding:28px 12px}
+.item{display:flex;flex-direction:column;background:var(--c);border:1px solid var(--b);border-radius:16px;padding:7px;min-width:0;position:relative}
+.foto{position:relative;background:#fff;border-radius:11px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:contain;padding:8px 8px 32px}
+.tipo{position:absolute;left:7px;bottom:7px;background:var(--k);color:#fff;font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 9px}
+.txt{padding:9px 5px 8px;flex:1}
+.item a{color:inherit;font-weight:650;font-size:.92rem;line-height:1.28;text-decoration:none;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.item a:hover{text-decoration:underline}
+.txt .s{margin-top:4px;font-size:.78rem;line-height:1.35}
+.pie{padding:0 5px 8px}
+.precio{font-size:1.42rem;line-height:1.15;font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pie .s{font-size:.78rem;line-height:1.4}
+.item button{width:100%;min-height:44px;border-radius:10px;background:transparent;font-size:.9rem;color:var(--v)}
+.no .precio{color:var(--s)}.no img{opacity:.4}
+/* Lo que ha bajado de precio se ve como una carta holográfica */
+.holo{border-color:transparent;background:linear-gradient(var(--c),var(--c)) padding-box,var(--foil) border-box;border-width:3px;padding:5px}
+.baja{color:var(--ok);font-weight:700}.mal{color:var(--r)}
 #enlaces{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-#enlaces a{flex:1 1 auto;min-height:44px;display:flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid var(--b);border-radius:9px;color:inherit;text-decoration:none;white-space:nowrap}
-.baja{color:var(--v);font-weight:600}.mal{color:var(--r)}
-.caja{background:var(--c);border:1px solid var(--b);border-radius:11px;padding:12px;margin:8px 0}
+#enlaces a{flex:1 1 auto;min-height:44px;display:flex;align-items:center;justify-content:center;padding:6px 12px;border:1px solid var(--b);border-radius:10px;color:inherit;font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap}
+.caja{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px;margin:10px 0}
+#avisos strong{font-size:1.2rem;font-weight:800}
 nav{position:fixed;inset:auto 0 0;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:2}
-nav button{flex:1;border:0;border-radius:0;background:none;min-height:58px;color:var(--s)}
-nav button[aria-current=page]{color:var(--v);font-weight:700;box-shadow:inset 0 3px var(--v)}
-dialog{border:1px solid var(--b);border-radius:14px;background:var(--c);color:inherit;width:min(420px,calc(100vw - 28px));padding:18px}
-dialog::backdrop{background:#0008}dialog h2{margin-top:0}
+nav button{flex:1;border:0;border-radius:0;background:none;min-height:64px;color:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.8rem;padding:6px}
+nav button:focus-visible{outline-offset:-4px}
+nav button[aria-current=page]{color:var(--v);font-weight:750}
+nav svg{width:24px;height:24px}
+dialog{border:0;border-radius:20px;background:var(--c);color:inherit;width:min(420px,calc(100vw - 28px));padding:22px 20px;box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0a0c22b3}dialog h2{margin-top:0}
+dialog label{display:block;margin-bottom:6px}
+#dmax{font-size:1.5rem;font-weight:800;min-height:58px}
 dialog .fila{margin-top:14px}
-#msg{position:fixed;left:14px;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));margin:auto;max-width:440px;background:var(--t);color:var(--f);padding:12px 14px;border-radius:10px;z-index:3}
+#msg{position:fixed;left:14px;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));margin:auto;max-width:440px;background:var(--t);color:var(--f);font-weight:600;padding:13px 16px;border-radius:12px;z-index:3}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>Precios TCG</h1><small id="cuando">Cargando…</small></header>
+<header><div class="tope"><h1>Precios <b>TCG</b></h1><small id="cuando">Cargando…</small></div></header>
 <main>
   <section id="v-precios">
     <div class="filtros">
-      <input id="q" type="search" placeholder="Buscar: 151, caos creciente…" aria-label="Buscar" style="grid-column:1/-1">
-      <select id="exp" aria-label="Expansión" style="grid-column:1/-1"><option value="">Todas las expansiones</option></select>
-      <select id="tipo" aria-label="Tipo"></select>
-      <select id="idioma" aria-label="Idioma"></select>
-      <select id="tienda" aria-label="Tienda"><option value="">Todas las tiendas</option></select>
-      <select id="orden" aria-label="Orden"><option value="precio">Más baratos</option><option value="envio">Más baratos con envío</option><option value="sobre">Más baratos por sobre</option><option value="bajada">Últimas bajadas</option><option value="caro">Más caros</option></select>
+      <input id="q" class="todo" type="search" placeholder="Buscar: 151, caos creciente…" aria-label="Buscar">
+      <select id="exp" class="todo" aria-label="Expansión"><option value="">Todas las expansiones</option></select>
     </div>
-    <div class="fila"><label class="chk"><input type="checkbox" id="hay" checked> Solo disponibles</label><small id="n"></small></div>
-    <button id="avisoBusca" style="width:100%">Crear aviso con esta búsqueda</button>
+    <div class="chips" id="chips" role="group" aria-label="Tipo de producto"></div>
+    <select id="tipo" hidden></select>
+    <details id="mf"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="mftxt">Más filtros</span></summary>
+      <div class="filtros">
+        <select id="idioma" aria-label="Idioma"></select>
+        <select id="tienda" aria-label="Tienda"><option value="">Todas las tiendas</option></select>
+      </div>
+      <label class="chk"><input type="checkbox" id="hay" checked> Solo disponibles</label>
+    </details>
+    <div class="fila"><span id="n"></span>
+      <select id="orden" aria-label="Orden"><option value="precio">Más baratos</option><option value="envio">Más baratos con envío</option><option value="sobre">Más baratos por sobre</option><option value="bajada">Últimas bajadas</option><option value="caro">Más caros</option></select></div>
+    <button id="avisoBusca" class="p ancho" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></svg>Crear aviso con esta búsqueda</button>
     <div id="fuera" class="caja" hidden><div class="s">Buscar también en (sin avisos):</div><div id="enlaces"></div></div>
     <p id="nota" class="s" hidden></p>
     <div id="lista"></div>
-    <button id="mas" style="width:100%" hidden>Ver más</button>
+    <button id="mas" class="ancho" hidden>Ver más</button>
   </section>
   <section id="v-avisos" hidden>
     <h2>Bajadas automáticas</h2>
@@ -78,15 +129,17 @@ dialog .fila{margin-top:14px}
   </section>
   <section id="v-ajustes" hidden>
     <h2>Conexión con GitHub</h2>
-    <p class="s">Hace falta para guardar avisos desde este móvil. La clave se queda solo en este navegador. Cómo crearla: paso 5 del archivo LEEME.</p>
+    <div class="caja"><p class="s" style="margin-top:0">Hace falta para guardar avisos desde este móvil. La clave se queda solo en este navegador. Cómo crearla: paso 5 del archivo LEEME.</p>
     <form id="fclave"><input id="clave" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Clave de GitHub">
-    <div class="fila" style="margin-top:8px"><button class="p">Guardar clave</button><button type="button" id="borraClave">Olvidar clave</button></div></form>
-    <p id="estadoClave" class="s"></p>
+    <div class="fila" style="margin-top:10px"><button class="p">Guardar clave</button><button type="button" id="borraClave">Olvidar clave</button></div></form>
+    <p id="estadoClave" class="s" style="margin-bottom:0"></p></div>
     <h2>Tiendas</h2><div id="tiendas"></div>
   </section>
 </main>
 <nav>
-  <button data-v="precios" aria-current="page">Precios</button><button data-v="avisos">Avisos</button><button data-v="ajustes">Ajustes</button>
+  <button data-v="precios" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 7l-1 .3a1.500 1.500 0 0 0-1 1.900l3 11"/></svg>Precios</button>
+  <button data-v="avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></svg>Avisos</button>
+  <button data-v="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>Ajustes</button>
 </nav>
 <dialog id="dlg"><form id="fdlg">
   <h2>Avisarme del precio</h2><p id="dque"></p>
@@ -119,6 +172,11 @@ const nomTienda=id=>(datos.tiendas.find(t=>t.id===id)||{}).nombre||id;
 
 function rellena(id,todos,o){$(id).append(new Option(todos,''));for(const k in o)$(id).append(new Option(o[k],k))}
 rellena('tipo','Todo menos sobres sueltos',TIPOS);rellena('idioma','Todos los idiomas',IDIOMAS);rellena('bidi','Todos los idiomas',IDIOMAS);
+// Los botones de tipo mueven el selector oculto #tipo, que es el que leen los filtros.
+const CORTO={'':'Todo',caja:'Cajas',etb:'ETB',bundle:'Bundles',blister:'Blisters',lata:'Latas',coleccion:'Colección',mazo:'Mazos',sobre:'Sobres'};
+const UNO={caja:'Caja',etb:'ETB',bundle:'Bundle',blister:'Blister',lata:'Lata',coleccion:'Colección',mazo:'Mazo',sobre:'Sobre'};
+for(const k in CORTO){const b=el('button',CORTO[k]);b.type='button';b.dataset.t=k;b.onclick=()=>{$('tipo').value=k;limite=50;pinta()};$('chips').append(b)}
+function campana(){const s=$('avisoBusca').querySelector('svg').cloneNode(true);return s}
 const nomExp=id=>((datos.expansiones||[]).find(x=>x.id===id)||{}).nombre||id;
 
 // Cuántos sobres trae, solo si el nombre lo dice o es fijo. Si no se sabe, 0.
@@ -147,7 +205,7 @@ function cumple(p,f){return (f.tipo?p.tipo===f.tipo:p.tipo!=="sobre")&&(!f.exp||
 const filtro=()=>({texto:$('q').value.trim(),exp:$('exp').value,tipo:$('tipo').value,idioma:$('idioma').value,tienda:$('tienda').value});
 
 // Tiendas que no dejan leer precios: solo se abre su buscador.
-const FUERA={'Amazon':'https://www.amazon.es/s?k=','El Corte Inglés':'https://www.elcorteingles.es/search-nwx/?s=','Carrefour':'https://www.carrefour.es/?query='};
+const FUERA={'Amazon':'https://www.amazon.es/s?k=','El Corte Inglés':'https://www.elcorteingles.es/search-nwx/?s=','Carrefour':'https://www.carrefour.es/?query=','Frikimon':'https://frikimon.es/?post_type=product&s='};
 const PALABRA={caja:'caja sobres',etb:'caja entrenador elite',bundle:'booster bundle',blister:'blister',sobre:'sobre',lata:'lata',coleccion:'caja coleccion',mazo:'mazo'};
 function pintaFuera(f){
   $('fuera').hidden=!f.texto&&!f.tipo&&!f.exp;
@@ -156,6 +214,9 @@ function pintaFuera(f){
 }
 function pinta(){
   const f=filtro(),o=$('orden').value;pintaFuera(f);
+  $('chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===f.tipo));
+  $('avisoBusca').hidden=$('fuera').hidden;
+  const mf=!!f.idioma+!!f.tienda+!$('hay').checked;$('mftxt').textContent=mf?`Más filtros (${mf})`:'Más filtros';
   const r=datos.productos.filter(p=>(!$('hay').checked||p.hay)&&(o!=='bajada'||p.bajo)&&(o!=='sobre'||p.sobres)&&cumple(p,f));
   // Las tiendas sin tarifa de envío publicada van al final al ordenar con envío.
   r.sort(o==='envio'?(a,b)=>(a.total==null)-(b.total==null)||(a.total||a.precio)-(b.total||b.precio):o==='sobre'?(a,b)=>a.porSobre-b.porSobre:o==='bajada'?(a,b)=>b.bajo-a.bajo:o==='caro'?(a,b)=>b.precio-a.precio:(a,b)=>a.precio-b.precio);
@@ -167,20 +228,22 @@ function pinta(){
   $('mas').hidden=r.length<=limite;
 }
 function ficha(p){
-  const d=el('article',null,'item'+(p.hay?'':' no'));
-  let i=el('div',null,'hueco');
-  if(segura(p.img)){i=el('img');i.src=p.img;i.alt='';i.loading='lazy'}
-  const c=el('div'),a=el('a',p.nombre);a.href=segura(p.url)||'#';a.target='_blank';a.rel='noopener noreferrer';
+  const d=el('article',null,'item'+(p.hay?'':' no')+(p.antes?' holo':''));
+  const fo=el('div',null,'foto');d.dataset.t=p.tipo;
+  if(segura(p.img)){const i=el('img');i.src=p.img.replace(/([?&]width=)200$/,'$1400');i.alt='';i.loading='lazy';i.onerror=()=>i.remove();fo.append(i)}
+  fo.append(el('span',UNO[p.tipo]||'','tipo'));
+  const c=el('div',null,'txt'),a=el('a',p.nombre);a.href=segura(p.url)||'#';a.target='_blank';a.rel='noopener noreferrer';
   c.append(a,el('div',[nomTienda(p.tienda),IDIOMAS[p.idioma]||'Idioma sin indicar'].join(' · '),'s'));
-  if(p.sobres>1)c.append(el('div',`${euro(p.porSobre)} por sobre (${p.sobres} sobres)`,'s'));
-  c.append(el('div',p.total==null?'Envío: consúltalo en la tienda':p.porte?`Con envío: ${p.desde?'desde ':''}${euro(p.total)}`:'Envío gratis','s'));
-  if(p.antes)c.append(el('div',`Ha bajado: antes ${euro(p.antes)}`,'s baja'));
-  if(p.cambios>1)c.append(el('div',`Mínimo visto: ${euro(p.min)}`,'s'));
-  const r=el('div',null,'der'),b=el('button','Avisarme');
+  const r=el('div',null,'pie'),b=el('button');b.append(campana(),'Avisarme');
   b.setAttribute('aria-label','Avisarme del precio de '+p.nombre);
   b.onclick=()=>abre({producto:p.id,nombre:p.nombre},p.precio);
-  const pr=el('div');pr.append(el('div',euro(p.precio),'precio'));if(!p.hay)pr.append(el('small','Agotado'));
-  r.append(pr,b);d.append(i,c,r);return d;
+  if(p.antes)r.append(el('div',`Antes ${euro(p.antes)}`,'s baja'));
+  r.append(el('div',euro(p.precio),'precio'));
+  if(!p.hay)r.append(el('div','Agotado','s mal'));
+  if(p.sobres>1)r.append(el('div',`${euro(p.porSobre)} por sobre (${p.sobres})`,'s'));
+  r.append(el('div',p.total==null?'Envío: ver en la tienda':p.porte?`Con envío: ${p.desde?'desde ':''}${euro(p.total)}`:'Envío gratis','s'));
+  if(p.cambios>1&&p.min<p.precio)r.append(el('div',`Mínimo visto: ${euro(p.min)}`,'s'));
+  d.append(fo,c,r,b);return d;
 }
 function describe(a){
   if(a.producto)return a.nombre||a.producto;

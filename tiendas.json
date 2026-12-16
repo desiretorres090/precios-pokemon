@@ -22,7 +22,5 @@
     "envio": { "gratis": 250 } },
   { "id": "pokedealtcg", "nombre": "PokeDealTCG", "plataforma": "shopify", "url": "https://www.pokedealtcg.es", "colecciones": ["booster-boxes", "elite-trainer-boxes", "booster-bundle", "blister", "pokemon-japones", "pokemon-coreano"] },
   { "id": "centraltcg", "nombre": "Central TCG", "plataforma": "shopify", "url": "https://centraltcg.com", "colecciones": ["novedades-pokemon-tcg", "cajas-y-elite-trainer-box-pokemon", "pokemon-espanol", "pokemon-japones", "pokemon-coreano", "sobres-pokemon-tcg", "pokemon-ingles"],
-    "envio": { "gratis": 150 } },
-  { "id": "frikimon", "nombre": "Frikimon", "plataforma": "woocommerce", "url": "https://frikimon.es", "categoria": 12060, "filtro": "pokemon",
-    "envio": { "coste": 3.99, "gratis": 200 } }
+    "envio": { "gratis": 150 } }
 ]
