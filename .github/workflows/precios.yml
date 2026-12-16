@@ -1,0 +1,36 @@
+name: Actualizar precios
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # cada 3 horas
+  workflow_dispatch:          # boton "Run workflow"
+  push:
+    paths: ['datos/alertas.json']   # al guardar un aviso desde el movil
+
+permissions:
+  contents: write
+
+concurrency:
+  group: precios
+
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Leer precios y avisar
+        shell: pwsh
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: ./actualizar.ps1
+      - name: Guardar
+        run: |
+          git config user.name "precios-bot"
+          git config user.email "precios-bot@users.noreply.github.com"
+          git add datos/datos.json datos/avisados.json
+          git commit -m "Precios actualizados"
+          git pull --rebase
+          git push
