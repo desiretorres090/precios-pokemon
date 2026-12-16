@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Precios TCG</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="theme-color" content="#14532d">
+<style>
+:root{color-scheme:light dark;--f:#f3f5f1;--c:#fff;--t:#18211b;--s:#5c685f;--b:#d6ddd5;--v:#14653a;--vt:#fff;--r:#a53125}
+@media(prefers-color-scheme:dark){:root{--f:#101512;--c:#1a211c;--t:#e9efe9;--s:#9dab9f;--b:#323d35;--v:#6fd394;--vt:#0c2616;--r:#ff9a8c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--f);color:var(--t);font:16px/1.4 system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header,main{max-width:680px;margin:auto;padding:0 14px}
+header{padding-top:calc(14px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h1{font-size:1.3rem;margin:0}h2{font-size:1.05rem;margin:20px 0 8px}
+small,.s{color:var(--s);font-size:.85rem}
+input,select,button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--b);border-radius:9px;background:var(--c);padding:8px 11px;max-width:100%}
+input:not([type=checkbox]){width:100%}
+button{cursor:pointer}button.p{background:var(--v);color:var(--vt);border-color:var(--v);font-weight:600}
+:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.filtros select{width:100%}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--v)}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:11px;background:var(--c);border:1px solid var(--b);border-radius:11px;padding:10px;margin:8px 0}
+.item img,.hueco{width:64px;height:64px;object-fit:contain;border-radius:6px;background:#fff}
+.item a{color:inherit;font-weight:550;text-decoration:none;overflow-wrap:anywhere}.item a:hover{text-decoration:underline}
+.der{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:6px}
+.precio{font-size:1.1rem;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.no .precio{color:var(--s)}.no img{opacity:.5}
+#enlaces{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#enlaces a{flex:1 1 auto;min-height:44px;display:flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid var(--b);border-radius:9px;color:inherit;text-decoration:none;white-space:nowrap}
+.baja{color:var(--v);font-weight:600}.mal{color:var(--r)}
+.caja{background:var(--c);border:1px solid var(--b);border-radius:11px;padding:12px;margin:8px 0}
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav button{flex:1;border:0;border-radius:0;background:none;min-height:58px;color:var(--s)}
+nav button[aria-current=page]{color:var(--v);font-weight:700;box-shadow:inset 0 3px var(--v)}
+dialog{border:1px solid var(--b);border-radius:14px;background:var(--c);color:inherit;width:min(420px,calc(100vw - 28px));padding:18px}
+dialog::backdrop{background:#0008}dialog h2{margin-top:0}
+dialog .fila{margin-top:14px}
+#msg{position:fixed;left:14px;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));margin:auto;max-width:440px;background:var(--t);color:var(--f);padding:12px 14px;border-radius:10px;z-index:3}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Precios TCG</h1><small id="cuando">Cargando…</small></header>
+<main>
+  <section id="v-precios">
+    <div class="filtros">
+      <input id="q" type="search" placeholder="Buscar: 151, caos creciente…" aria-label="Buscar" style="grid-column:1/-1">
+      <select id="tipo" aria-label="Tipo"></select>
+      <select id="idioma" aria-label="Idioma"></select>
+      <select id="tienda" aria-label="Tienda"><option value="">Todas las tiendas</option></select>
+      <select id="orden" aria-label="Orden"><option value="precio">Más baratos</option><option value="envio">Más baratos con envío</option><option value="sobre">Más baratos por sobre</option><option value="bajada">Últimas bajadas</option><option value="caro">Más caros</option></select>
+    </div>
+    <div class="fila"><label class="chk"><input type="checkbox" id="hay" checked> Solo disponibles</label><small id="n"></small></div>
+    <button id="avisoBusca" style="width:100%">Crear aviso con esta búsqueda</button>
+    <div id="fuera" class="caja" hidden><div class="s">Buscar también en (sin avisos):</div><div id="enlaces"></div></div>
+    <p id="nota" class="s" hidden></p>
+    <div id="lista"></div>
+    <button id="mas" style="width:100%" hidden>Ver más</button>
+  </section>
+  <section id="v-avisos" hidden>
+    <h2>Mis avisos</h2>
+    <div id="avisos"></div>
+    <p class="s">Se comprueban cada 3 horas, y también al guardar un aviso. Solo avisan de productos disponibles. El límite se compara con el precio del producto, sin envío.</p>
+  </section>
+  <section id="v-ajustes" hidden>
+    <h2>Conexión con GitHub</h2>
+    <p class="s">Hace falta para guardar avisos desde este móvil. La clave se queda solo en este navegador. Cómo crearla: paso 5 del archivo LEEME.</p>
+    <form id="fclave"><input id="clave" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Clave de GitHub">
+    <div class="fila" style="margin-top:8px"><button class="p">Guardar clave</button><button type="button" id="borraClave">Olvidar clave</button></div></form>
+    <p id="estadoClave" class="s"></p>
+    <h2>Tiendas</h2><div id="tiendas"></div>
+  </section>
+</main>
+<nav>
+  <button data-v="precios" aria-current="page">Precios</button><button data-v="avisos">Avisos</button><button data-v="ajustes">Ajustes</button>
+</nav>
+<dialog id="dlg"><form id="fdlg">
+  <h2>Avisarme del precio</h2><p id="dque"></p>
+  <label for="dmax">Cuando cueste como máximo (€)</label>
+  <input id="dmax" inputmode="decimal" autocomplete="off" required>
+  <p id="derr" class="mal" role="alert"></p>
+  <div class="fila"><button type="button" id="dno">Cancelar</button><button class="p" id="dsi">Guardar aviso</button></div>
+</form></dialog>
+<div id="msg" role="status" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const TIPOS={caja:'Cajas de sobres',etb:'ETB (Entrenador Élite)',bundle:'Booster bundles',blister:'Blisters',sobre:'Sobres sueltos',lata:'Latas',coleccion:'Cajas colección',mazo:'Mazos'};
+const IDIOMAS={espanol:'Español',ingles:'Inglés',japones:'Japonés',coreano:'Coreano',chino:'Chino'};
+// Usuario y repositorio salen de la propia dirección: usuario.github.io/repositorio/
+const enGit=location.hostname.endsWith('.github.io');
+const dueno=location.hostname.split('.')[0], repo=location.pathname.split('/')[1]||location.hostname;
+const RAW=enGit?`https://raw.githubusercontent.com/${dueno}/${repo}/HEAD/`:'';
+const API=`https://api.github.com/repos/${dueno}/${repo}/contents/datos/alertas.json`;
+let datos={tiendas:[],productos:[]}, alertas=[], limite=50, pendiente=null;
+
+const euro=n=>Number(n).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const normal=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const clave=()=>{try{return localStorage.getItem('clave')||''}catch{return ''}};
+function el(t,txt,cls){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function segura(u){try{return new URL(u).protocol==='https:'?u:''}catch{return ''}}
+function hace(s){if(!s)return 'nunca';const m=Math.max(0,Math.round(Date.now()/60000-s/60));return m<60?`hace ${m} min`:m<2880?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`}
+let reloj;function msg(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(reloj);reloj=setTimeout(()=>$('msg').hidden=true,5000)}
+const nomTienda=id=>(datos.tiendas.find(t=>t.id===id)||{}).nombre||id;
+
+function rellena(id,todos,o){$(id).append(new Option(todos,''));for(const k in o)$(id).append(new Option(o[k],k))}
+rellena('tipo','Todos los tipos',TIPOS);rellena('idioma','Todos los idiomas',IDIOMAS);
+
+// Cuántos sobres trae, solo si el nombre lo dice o es fijo. Si no se sabe, 0.
+function cuentaSobres(p){
+  if(p.tipo==="mazo"||/\b3 cartas\b/.test(p.n))return 0; // los minisobres de 3 cartas no son comparables
+  if(/\(sobre\b[^)]*\)$/.test(p.n))return 1; // opción "Sobre" dentro de la ficha de una caja
+  const n=p.n,m=n.match(/\b(\d+) ?(?:sobres?|packs?|boosters)\b/);
+  if(m&&(+m[1]>0&&+m[1]<=40||n.startsWith("case "+m[1]))){const g=n.match(/\+ ?(\d+) de regalo/);return +m[1]+(g?+g[1]:0)}
+  if(/\bcases?\b|\b\d+ (?:cajas|bundles|etbs?|blisters|(?:mini )?latas)\b/.test(n))return 0;
+  if(p.tipo==="bundle")return 6;
+  if(p.tipo==="blister"){if(/triple|(?:blister|pack) de 3\b/.test(n))return 3;if(/\bdoble\b/.test(n))return 2;return /^sobre\b/.test(n)?1:0}
+  return p.tipo==="sobre"&&/\bsobre\b/.test(n)&&!/^pack/.test(n)?1:0;
+}
+function prepara(p){
+  p.n=normal(p.nombre);
+  p.sobres=cuentaSobres(p);p.porSobre=p.sobres?p.precio/p.sobres:0;
+  const e=(datos.tiendas.find(t=>t.id===p.tienda)||{}).envio;
+  if(e){p.porte=p.precio>=e.gratis?0:e.coste;p.total=p.precio+p.porte;p.desde=e.desde&&p.porte>0}
+  const h=String(p.h||'').split(',').filter(Boolean).map(x=>x.split(':').map(Number));
+  p.min=Math.min(p.precio,...h.map(x=>x[1]));p.cambios=h.length;
+  const a=h[h.length-2],b=h[h.length-1];
+  if(a&&b[1]<a[1]){p.antes=a[1];p.bajo=b[0]}
+}
+function cumple(p,f){return (!f.tipo||p.tipo===f.tipo)&&(!f.idioma||p.idioma===f.idioma)&&(!f.tienda||p.tienda===f.tienda)&&normal(f.texto).split(/\s+/).every(w=>p.n.includes(w))}
+const filtro=()=>({texto:$('q').value.trim(),tipo:$('tipo').value,idioma:$('idioma').value,tienda:$('tienda').value});
+
+// Tiendas que no dejan leer precios: solo se abre su buscador.
+const FUERA={'Amazon':'https://www.amazon.es/s?k=','El Corte Inglés':'https://www.elcorteingles.es/search-nwx/?s=','Carrefour':'https://www.carrefour.es/?query='};
+const PALABRA={caja:'caja sobres',etb:'caja entrenador elite',bundle:'booster bundle',blister:'blister',sobre:'sobre',lata:'lata',coleccion:'caja coleccion',mazo:'mazo'};
+function pintaFuera(f){
+  $('fuera').hidden=!f.texto&&!f.tipo;
+  const b=[normal(f.texto).includes('pokemon')?'':'pokemon',f.texto,PALABRA[f.tipo]].filter(Boolean).join(' ');
+  $('enlaces').replaceChildren(...Object.keys(FUERA).map(n=>{const a=el('a',n);a.href=FUERA[n]+encodeURIComponent(b);a.target='_blank';a.rel='noopener noreferrer';return a}));
+}
+function pinta(){
+  const f=filtro(),o=$('orden').value;pintaFuera(f);
+  const r=datos.productos.filter(p=>(!$('hay').checked||p.hay)&&(o!=='bajada'||p.bajo)&&(o!=='sobre'||p.sobres)&&cumple(p,f));
+  // Las tiendas sin tarifa de envío publicada van al final al ordenar con envío.
+  r.sort(o==='envio'?(a,b)=>(a.total==null)-(b.total==null)||(a.total||a.precio)-(b.total||b.precio):o==='sobre'?(a,b)=>a.porSobre-b.porSobre:o==='bajada'?(a,b)=>b.bajo-a.bajo:o==='caro'?(a,b)=>b.precio-a.precio:(a,b)=>a.precio-b.precio);
+  $('n').textContent=`${r.length} productos`;
+  $('lista').replaceChildren(...r.slice(0,limite).map(ficha));
+  if(!r.length)$('lista').append(el('p',o==='bajada'?'Todavía no hay bajadas registradas con estos filtros.':'Nada con estos filtros. Prueba a quitar «Solo disponibles».','s'));
+  const nota={envio:'Envío a península comprando solo ese producto. Las tiendas que no publican su tarifa salen al final.',sobre:'Solo salen los productos que indican cuántos sobres traen. Compara dentro del mismo idioma: los sobres japoneses, coreanos y chinos suelen traer menos cartas.'}[o];
+  $('nota').hidden=!nota;$('nota').textContent=nota||'';
+  $('mas').hidden=r.length<=limite;
+}
+function ficha(p){
+  const d=el('article',null,'item'+(p.hay?'':' no'));
+  let i=el('div',null,'hueco');
+  if(segura(p.img)){i=el('img');i.src=p.img;i.alt='';i.loading='lazy'}
+  const c=el('div'),a=el('a',p.nombre);a.href=segura(p.url)||'#';a.target='_blank';a.rel='noopener noreferrer';
+  c.append(a,el('div',[nomTienda(p.tienda),IDIOMAS[p.idioma]||'Idioma sin indicar'].join(' · '),'s'));
+  if(p.sobres>1)c.append(el('div',`${euro(p.porSobre)} por sobre (${p.sobres} sobres)`,'s'));
+  c.append(el('div',p.total==null?'Envío: consúltalo en la tienda':p.porte?`Con envío: ${p.desde?'desde ':''}${euro(p.total)}`:'Envío gratis','s'));
+  if(p.antes)c.append(el('div',`Ha bajado: antes ${euro(p.antes)}`,'s baja'));
+  if(p.cambios>1)c.append(el('div',`Mínimo visto: ${euro(p.min)}`,'s'));
+  const r=el('div',null,'der'),b=el('button','Avisarme');
+  b.setAttribute('aria-label','Avisarme del precio de '+p.nombre);
+  b.onclick=()=>abre({producto:p.id,nombre:p.nombre},p.precio);
+  const pr=el('div');pr.append(el('div',euro(p.precio),'precio'));if(!p.hay)pr.append(el('small','Agotado'));
+  r.append(pr,b);d.append(i,c,r);return d;
+}
+function describe(a){
+  if(a.producto)return a.nombre||a.producto;
+  return [a.texto&&`«${a.texto}»`,TIPOS[a.tipo],IDIOMAS[a.idioma],a.tienda&&nomTienda(a.tienda)].filter(Boolean).join(' · ');
+}
+function pintaAvisos(){
+  $('avisos').replaceChildren(...alertas.map(a=>{
+    const d=el('div',null,'caja'),cab=el('div',null,'fila');
+    const x=datos.productos.filter(p=>p.hay&&(a.producto?p.id===a.producto:cumple(p,a))).sort((x,y)=>x.precio-y.precio)[0];
+    cab.append(el('strong','Hasta '+euro(a.max)));
+    const b=el('button','Borrar');b.setAttribute('aria-label','Borrar aviso de '+describe(a));
+    b.onclick=async()=>{b.disabled=true;try{await guarda(l=>l.filter(z=>z.id!==a.id));msg('Aviso borrado')}catch(e){msg(e.message);b.disabled=false}};
+    cab.append(b);d.append(cab,el('div',describe(a)));
+    const s=el('div',null,'s');
+    if(x){const l=el('a',`Ahora desde ${euro(x.precio)} en ${nomTienda(x.tienda)}`);l.href=segura(x.url)||'#';l.target='_blank';l.rel='noopener noreferrer';l.style.color='inherit';if(x.precio<=a.max)l.className='baja';s.append(l)}
+    else s.textContent='Ahora mismo no está disponible';
+    d.append(s);return d;
+  }));
+  if(!alertas.length)$('avisos').append(el('p','Aún no tienes avisos. En Precios, pulsa «Avisarme» en un producto, o busca algo y crea un aviso para todas las tiendas.','s'));
+}
+function pintaAjustes(){
+  $('estadoClave').textContent=clave()?'Hay una clave guardada en este móvil.':'Todavía no hay clave: puedes ver precios, pero no guardar avisos.';
+  $('tiendas').replaceChildren(...datos.tiendas.map(t=>{const d=el('div',null,'caja');d.append(el('strong',t.nombre),el('div',`Leída ${hace(t.leida)}`,'s'));const e=t.envio;d.append(el('div',e?`Envío a península: ${e.desde?'desde ':''}${euro(e.coste)}, gratis desde ${euro(e.gratis)}${e.minimo?`. Pedido mínimo: ${euro(e.minimo)}`:''}`:'Envío: no publica una tarifa fija','s'));if(t.error)d.append(el('div','La última lectura falló: '+t.error,'s mal'));return d}));
+}
+
+function abre(a,precio){
+  if(!clave()){ve('ajustes');msg('Primero guarda aquí tu clave de GitHub');return}
+  pendiente=a;$('dque').textContent=describe(a);$('derr').textContent='';$('dmax').value=precio?String(precio).replace('.',','):'';$('dlg').showModal();$('dmax').select();
+}
+$('avisoBusca').onclick=()=>{const f=filtro();if(!f.texto&&!f.tipo){msg('Escribe algo en el buscador o elige un tipo');return}
+  const m=datos.productos.filter(p=>p.hay&&cumple(p,f)).map(p=>p.precio);abre(f,m.length?Math.min(...m):0)};
+$('dno').onclick=()=>$('dlg').close();
+$('fdlg').onsubmit=async e=>{
+  e.preventDefault();
+  const t=$('dmax').value.replace(/[€\s]/g,'').replace(',','.'),max=Number(t);
+  if(!/^\d+(\.\d{1,2})?$/.test(t)||!(max>0)){$('derr').textContent='Escribe un precio válido, por ejemplo 49,95';return}
+  $('dsi').disabled=true;
+  try{await guarda(l=>[...l,{id:Date.now().toString(36),...pendiente,max}]);$('dlg').close();msg('Aviso guardado')}
+  catch(x){$('derr').textContent=x.message}
+  $('dsi').disabled=false;
+};
+
+async function api(op={}){
+  let r;try{r=await fetch(API,{cache:'no-store',...op,headers:{Authorization:'Bearer '+clave(),Accept:'application/vnd.github+json'}})}catch{throw Error('Sin conexión con GitHub')}
+  if(r.status===401)throw Error('GitHub no acepta la clave: puede haber caducado');
+  if(r.status===403||r.status===404)throw Error('La clave no tiene permiso sobre este repositorio');
+  if(r.status===409)throw Error('Los avisos han cambiado a la vez. Prueba de nuevo');
+  if(!r.ok)throw Error('GitHub ha respondido con el error '+r.status);
+  return r.json();
+}
+async function leeAvisos(){
+  const j=await api();
+  return {sha:j.sha,lista:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))};
+}
+async function guarda(cambia){
+  if(!enGit)throw Error('Los avisos solo se guardan con la app publicada en GitHub');
+  const {sha,lista}=await leeAvisos(),nueva=cambia(lista);
+  let bin='';for(const b of new TextEncoder().encode(JSON.stringify(nueva,null,1)+'\n'))bin+=String.fromCharCode(b);
+  await api({method:'PUT',body:JSON.stringify({message:'Avisos cambiados desde el movil',content:btoa(bin),sha})});
+  alertas=nueva;pintaAvisos();
+}
+$('fclave').onsubmit=async e=>{e.preventDefault();const c=$('clave').value.trim();if(!c)return;
+  try{localStorage.setItem('clave',c)}catch{msg('Este navegador no deja guardar datos');return}
+  $('clave').value='';pintaAjustes();
+  if(enGit)try{alertas=(await leeAvisos()).lista;pintaAvisos();msg('Clave guardada: funciona')}catch(x){msg(x.message)}};
+$('borraClave').onclick=()=>{try{localStorage.removeItem('clave')}catch{}pintaAjustes();msg('Clave olvidada')};
+
+function ve(v){for(const x of ['precios','avisos','ajustes'])$('v-'+x).hidden=x!==v;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ve(b.dataset.v));
+for(const id of ['q','tipo','idioma','tienda','orden','hay'])$(id).addEventListener('input',()=>{limite=50;pinta()});
+$('mas').onclick=()=>{limite+=50;pinta()};
+
+async function carga(){
+  try{
+    const r=await fetch(RAW+'datos/datos.json',{cache:'no-cache'});if(!r.ok)throw 0;
+    datos=await r.json();datos.productos.forEach(prepara);
+    const viejo=Date.now()/1000-datos.actualizado>43200;
+    $('cuando').textContent=(viejo?'Ojo, sin actualizar: ':'Actualizado ')+hace(datos.actualizado);$('cuando').className=viejo?'mal':'';
+    const t=$('tienda').value;$('tienda').length=1;datos.tiendas.forEach(x=>$('tienda').append(new Option(x.nombre,x.id)));$('tienda').value=t;
+  }catch{$('cuando').textContent='No se han podido cargar los precios';$('cuando').className='mal'}
+  try{alertas=enGit&&clave()?(await leeAvisos()).lista:await(await fetch(RAW+'datos/alertas.json',{cache:'no-cache'})).json()}catch(e){if(clave())msg(e.message)}
+  pinta();pintaAvisos();pintaAjustes();
+}
+carga();
+let ultima=Date.now();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ultima>600000){ultima=Date.now();carga()}});
+if(location.hash)ve(({'#avisos':'avisos','#ajustes':'ajustes'})[location.hash]||'precios');
+</script>
+</body>
+</html>

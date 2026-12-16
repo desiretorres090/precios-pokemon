@@ -1,0 +1,12 @@
+[
+  { "id": "pokemillon", "nombre": "Pokemillon", "plataforma": "shopify", "url": "https://www.pokemillon.com", "colecciones": ["pokemon"],
+    "envio": { "coste": 3.90, "gratis": 180, "desde": true } },
+  { "id": "tigercards", "nombre": "Tiger Cards", "plataforma": "shopify", "url": "https://www.tigercards.es", "colecciones": ["pokemon"],
+    "envio": { "coste": 4.95, "gratis": 125 } },
+  { "id": "latiendadelascartas", "nombre": "La Tienda de las Cartas", "plataforma": "shopify", "url": "https://latiendadelascartas.com", "colecciones": ["pokemon-todo"], "excluir": "region-canary" },
+  { "id": "cardzone", "nombre": "CardZone", "plataforma": "shopify", "url": "https://www.cardzone.es", "colecciones": ["cartas-pokemon-tcg", "cajas-pokemon", "sobres-pokemon"],
+    "envio": { "coste": 4.95, "gratis": 200 } },
+  { "id": "toyplanet", "nombre": "Toy Planet", "plataforma": "shopify", "url": "https://www.toyplanet.com", "colecciones": ["cartas-y-sobres-coleccionables"], "filtro": "pokemon", "idioma": "espanol",
+    "envio": { "coste": 4.95, "gratis": 50, "minimo": 10 } },
+  { "id": "mundodistorsion", "nombre": "Mundo Distorsión", "plataforma": "woocommerce", "url": "https://mundodistorsion.es", "categoria": 20 }
+]
