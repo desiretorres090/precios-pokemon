@@ -68,6 +68,8 @@ details .filtros{margin:4px 0}
 .precio{font-size:1.42rem;line-height:1.15;font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pie .s{font-size:.78rem;line-height:1.4}
 .item button{width:100%;min-height:44px;border-radius:10px;background:transparent;font-size:.9rem;color:var(--v)}
+.botones{display:grid;grid-template-columns:1fr 46px;gap:6px}.item .botones button:last-child{padding:0}
+.foto{border:0;padding:0;width:100%;min-height:0}.item .foto{border-radius:11px;background:#fff}
 .no .precio{color:var(--s)}.no img{opacity:.4}
 /* Lo que ha bajado de precio se ve como una carta holográfica */
 .holo{border-color:transparent;background:linear-gradient(var(--c),var(--c)) padding-box,var(--foil) border-box;border-width:3px;padding:5px}
@@ -82,6 +84,27 @@ nav button:focus-visible{outline-offset:-4px}
 nav button[aria-current=page]{color:var(--v);font-weight:750}
 nav svg{width:24px;height:24px}
 dialog{border:0;border-radius:20px;background:var(--c);color:inherit;width:min(420px,calc(100vw - 28px));padding:22px 20px;box-shadow:0 20px 60px #0006}
+.hoja{max-height:88vh;overflow:auto;overscroll-behavior:contain}
+.hoja .cab{display:grid;grid-template-columns:96px minmax(0,1fr);gap:13px;align-items:start}
+.hoja .cab img{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:11px;padding:5px}
+.hoja .cab strong{display:block;line-height:1.3;overflow-wrap:anywhere}
+.acciones{display:grid;gap:8px;margin:14px 0 4px}
+.acciones a,.acciones button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;font-weight:700;text-decoration:none}
+.acciones a{background:var(--v);color:var(--vt)}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-top:1px solid var(--b);color:inherit;text-decoration:none}
+.op .precio{font-size:1.15rem;text-align:right}.op .s{overflow-wrap:anywhere}.op .der{text-align:right}
+.marca{display:inline-block;background:var(--ok);color:var(--c);font-size:.72rem;font-weight:750;border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}.campos .todo{grid-column:1/-1}.campos select,.campos input{width:100%}
+.campos label{margin:0;font-size:.84rem;color:var(--s)}.campos label>*{display:block;margin-top:4px;color:var(--t);font-size:1rem}
+.resumen{display:grid;grid-template-columns:1fr 1fr;gap:10px}.resumen .caja{margin:0}.resumen .todo{grid-column:1/-1}
+.resumen .precio{margin-top:2px}
+progress{width:100%;height:12px;margin:9px 0 4px;appearance:none;border:0;border-radius:99px;overflow:hidden;background:var(--b)}
+progress::-webkit-progress-bar{background:var(--b)}progress::-webkit-progress-value{background:var(--ok)}progress::-moz-progress-bar{background:var(--ok)}
+progress.pasado::-webkit-progress-value{background:var(--r)}progress.pasado::-moz-progress-bar{background:var(--r)}
+.compra{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;font-weight:400;border-radius:16px;background:var(--c);margin:8px 0;padding:9px 12px 9px 9px}
+.compra img,.compra .sin{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:9px;padding:3px}
+.compra .sin{background:var(--k);display:grid;place-items:center;color:#fff;font-size:.68rem;font-weight:700}
+.compra strong{display:block;font-size:.92rem;line-height:1.28;overflow-wrap:anywhere}.compra .precio{font-size:1.1rem}
 dialog::backdrop{background:#0a0c22b3}dialog h2{margin-top:0}
 dialog label{display:block;margin-bottom:6px}
 #dmax{font-size:1.5rem;font-weight:800;min-height:58px}
@@ -127,6 +150,16 @@ dialog .fila{margin-top:14px}
     <div id="avisos"></div>
     <p class="s">Se comprueban cada 3 horas, y también al guardar un aviso. Solo avisan de productos disponibles. El límite se compara con el precio del producto, sin envío.</p>
   </section>
+  <section id="v-coleccion" hidden>
+    <h2>Mi colección</h2>
+    <div class="resumen" id="resumen"></div>
+    <button class="p ancho" id="cnueva" style="margin-top:12px">Añadir una compra</button>
+    <div id="compras"></div>
+    <h2>Copia de seguridad</h2>
+    <div class="caja"><p class="s" style="margin-top:0">Tu colección se guarda solo en este móvil. Si borras los datos del navegador o cambias de móvil, la pierdes: haz una copia de vez en cuando.</p>
+      <div class="fila"><button id="cexp">Guardar copia</button><button id="cimp">Recuperar copia</button></div>
+      <input type="file" id="cfile" accept=".json,application/json" hidden></div>
+  </section>
   <section id="v-ajustes" hidden>
     <h2>Conexión con GitHub</h2>
     <div class="caja"><p class="s" style="margin-top:0">Hace falta para guardar avisos desde este móvil. La clave se queda solo en este navegador. Cómo crearla: paso 5 del archivo LEEME.</p>
@@ -139,6 +172,7 @@ dialog .fila{margin-top:14px}
 <nav>
   <button data-v="precios" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 7l-1 .3a1.500 1.500 0 0 0-1 1.900l3 11"/></svg>Precios</button>
   <button data-v="avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></svg>Avisos</button>
+  <button data-v="coleccion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM4 18a2 2 0 0 1 2-2h13M9 8h6"/></svg>Colección</button>
   <button data-v="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>Ajustes</button>
 </nav>
 <dialog id="dlg"><form id="fdlg">
@@ -148,6 +182,25 @@ dialog .fila{margin-top:14px}
   <p id="derr" class="mal" role="alert"></p>
   <div class="fila"><button type="button" id="dno">Cancelar</button><button class="p" id="dsi">Guardar aviso</button></div>
 </form></dialog>
+<dialog id="hoja" class="hoja" aria-label="Ficha del producto"></dialog>
+<dialog id="cdlg" class="hoja"><form id="cform">
+  <h2 id="ctit">Añadir una compra</h2>
+  <div class="campos">
+    <label class="todo">Qué has comprado<input id="cnom" required maxlength="200" autocomplete="off"></label>
+    <label>Tipo<select id="ctipo"></select></label>
+    <label>Tienda<input id="ctienda" list="ctiendas" maxlength="60" autocomplete="off"></label>
+    <label>Total pagado (€)<input id="ctotal" inputmode="decimal" required autocomplete="off"></label>
+    <label>Cantidad<input id="ccant" type="number" inputmode="numeric" min="1" max="999" required></label>
+    <label class="todo">Fecha<input id="cfecha" type="date" required></label>
+  </div><datalist id="ctiendas"></datalist>
+  <p class="s">Pon el total de verdad, con el envío incluido.</p>
+  <p id="cerr" class="mal" role="alert"></p>
+  <div class="fila"><button type="button" id="cno">Cancelar</button><button type="button" id="cborra" class="mal">Borrar</button><button class="p">Guardar</button></div>
+</form></dialog>
+<dialog id="pdlg"><form id="pform"><h2>Presupuesto al mes</h2>
+  <label for="pval">Cuánto quieres gastar como máximo (€). Déjalo vacío para quitarlo.</label>
+  <input id="pval" inputmode="decimal" autocomplete="off"><p id="perr" class="mal" role="alert"></p>
+  <div class="fila"><button type="button" id="pno">Cancelar</button><button class="p">Guardar</button></div></form></dialog>
 <div id="msg" role="status" hidden></div>
 
 <script>
@@ -229,12 +282,13 @@ function pinta(){
 }
 function ficha(p){
   const d=el('article',null,'item'+(p.hay?'':' no')+(p.antes?' holo':''));
-  const fo=el('div',null,'foto');d.dataset.t=p.tipo;
+  const fo=el('button',null,'foto');fo.type='button';fo.setAttribute('aria-label','Ver y comparar '+p.nombre);fo.onclick=()=>abreHoja(p);d.dataset.t=p.tipo;
   if(segura(p.img)){const i=el('img');i.src=p.img.replace(/([?&]width=)200$/,'$1400');i.alt='';i.loading='lazy';i.onerror=()=>i.remove();fo.append(i)}
   fo.append(el('span',UNO[p.tipo]||'','tipo'));
   const c=el('div',null,'txt'),a=el('a',p.nombre);a.href=segura(p.url)||'#';a.target='_blank';a.rel='noopener noreferrer';
   c.append(a,el('div',[nomTienda(p.tienda),IDIOMAS[p.idioma]||'Idioma sin indicar'].join(' · '),'s'));
-  const r=el('div',null,'pie'),b=el('button');b.append(campana(),'Avisarme');
+  const r=el('div',null,'pie'),b=el('button'),bs=el('div',null,'botones'),co=el('button','Comparar');b.append(campana());
+  co.setAttribute('aria-label','Comparar '+p.nombre);co.onclick=()=>abreHoja(p);bs.append(co,b);
   b.setAttribute('aria-label','Avisarme del precio de '+p.nombre);
   b.onclick=()=>abre({producto:p.id,nombre:p.nombre},p.precio);
   if(p.antes)r.append(el('div',`Antes ${euro(p.antes)}`,'s baja'));
@@ -243,8 +297,122 @@ function ficha(p){
   if(p.sobres>1)r.append(el('div',`${euro(p.porSobre)} por sobre (${p.sobres})`,'s'));
   r.append(el('div',p.total==null?'Envío: ver en la tienda':p.porte?`Con envío: ${p.desde?'desde ':''}${euro(p.total)}`:'Envío gratis','s'));
   if(p.cambios>1&&p.min<p.precio)r.append(el('div',`Mínimo visto: ${euro(p.min)}`,'s'));
-  d.append(fo,c,r,b);return d;
+  d.append(fo,c,r,bs);return d;
 }
+// ---------- Ficha y comparador ----------
+const LOTE=/\bcases?\b|\b\d+ (?:cajas|bundles|etbs?|blisters|unidades|uds?|disenos|(?:mini )?latas)\b|\bdisplay (?:10|sellado)|\bpack\b.*\+/;
+const firma=p=>[LOTE.test(p.n),/pokemon center/.test(p.n),/jumbo/.test(p.n),/slim/.test(p.n),/\bmini/.test(p.n)].join();
+const COMUN=new Set('caja cajas box lata latas tin tins mini coleccion collection colecciones premium especial special pokemon tcg jcc the and con del los las para figura figure deck mazo baraja combate liga league battle aniversario anniversary celebracion celebration celebraciones celebrations 30th mega megaevolucion evolution espanol ingles japones coreano chino spanish english sellado sellada cartas sobres sobre edicion gift set illustration ilustracion serie series modelo aleatorio aleatoria unidad castellano poster escarlata purpura scarlet violet'.split(' '));
+const palabras=p=>new Set((p.n.match(/[a-z0-9]+/g)||[]).filter(w=>(w.length>2||/^\d$/.test(w))&&!COMUN.has(w)));
+// Cajas, ETB, bundles, blisters y sobres se reconocen por expansión. El resto, por las palabras del nombre.
+const serie=p=>(p.n.match(/\bseries? ?(\d)\b/)||[])[1];
+const porExp=p=>!['coleccion','lata','mazo'].includes(p.tipo);
+function iguales(p){
+  const f=firma(p),w=palabras(p);
+  return datos.productos.filter(x=>{
+    if(x===p)return true;
+    if(!x.hay||x.tipo!==p.tipo||(p.idioma&&x.idioma&&p.idioma!==x.idioma)||firma(x)!==f)return false;
+    if(p.sobres&&x.sobres&&p.sobres!==x.sobres)return false;
+    const sp=serie(p),sx=serie(x);if(sp&&sx&&sp!==sx)return false;
+    // Un blister que no dice cuántos sobres trae y cuesta menos de la mitad (o más del doble) es otro formato.
+    if(p.tipo==='blister'&&p.sobres!==x.sobres&&Math.max(p.precio,x.precio)>2*Math.min(p.precio,x.precio))return false;
+    if(porExp(p))return !!p.exp&&x.exp===p.exp;
+    if(p.exp&&x.exp&&p.exp!==x.exp)return false;
+    const y=palabras(x);let c=0;w.forEach(q=>{if(y.has(q))c++});
+    return c>0&&c/Math.min(w.size,y.size)>=.6&&c/Math.max(w.size,y.size)>=.34;
+  }).sort((a,b)=>a.precio-b.precio);
+}
+const textoEnvio=p=>p.total==null?'Envío: ver en la tienda':p.porte?`Con envío: ${p.desde?'desde ':''}${euro(p.total)}`:'Envío gratis';
+function enlace(p,cls){const a=el('a',null,cls);a.href=segura(p.url)||'#';a.target='_blank';a.rel='noopener noreferrer';return a}
+function abreHoja(p){
+  const h=$('hoja'),cab=el('div',null,'cab'),tx=el('div');
+  if(segura(p.img)){const i=el('img');i.src=p.img;i.alt='';cab.append(i)}else cab.append(el('div'));
+  tx.append(el('strong',p.nombre),el('div',[nomTienda(p.tienda),IDIOMAS[p.idioma]||'Idioma sin indicar'].join(' · '),'s'),el('div',euro(p.precio),'precio'),el('div',p.hay?textoEnvio(p):'Agotado',p.hay?'s':'s mal'));
+  cab.append(tx);
+  const ac=el('div',null,'acciones'),ir=enlace(p);ir.textContent='Ir a '+nomTienda(p.tienda);
+  const av=el('button');av.append(campana(),'Avisarme del precio');av.onclick=()=>{h.close();abre({producto:p.id,nombre:p.nombre},p.precio)};
+  const co=el('button','Añadir a mi colección');co.onclick=()=>{h.close();abreCompra(null,p)};
+  ac.append(ir,av,co);
+  const l=iguales(p),disp=l.filter(x=>x.hay),caja=el('div');
+  caja.append(el('h2','Comparar tiendas'));
+  if(porExp(p)&&!p.exp)caja.append(el('p','El nombre no dice de qué expansión es, así que no se puede comparar.','s'));
+  else if(!disp.some(x=>x!==p))caja.append(el('p','Ahora mismo no lo encuentro disponible en otra tienda.','s'));
+  else{
+    const tot=disp.filter(x=>x.total!=null).map(x=>x.total),min=tot.length>1?Math.min(...tot):-1;
+    caja.append(el('p','Comprueba que sea el mismo producto: cada tienda lo llama a su manera.','s'));
+    l.slice(0,25).forEach(x=>{const o=enlace(x,'op'),iz=el('div'),de=el('div',null,'der'),n=el('strong',nomTienda(x.tienda));
+      if(x===p)n.append(el('span',' (este)','s'));
+      if(x.hay&&x.total===min)n.append(el('span','Mejor con envío','marca'));
+      iz.append(n,el('div',x.nombre,'s'));de.append(el('div',euro(x.precio),'precio'),el('div',x.hay?textoEnvio(x):'Agotado','s'));o.append(iz,de);caja.append(o)});
+  }
+  const ci=el('button','Cerrar','ancho');ci.style.marginTop='12px';ci.onclick=()=>h.close();
+  h.replaceChildren(cab,ac,caja,ci);h.showModal();h.scrollTop=0;
+}
+
+// ---------- Mi colección: solo en este móvil ----------
+let col={compras:[],presupuesto:0},editando=null;
+const hoy=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+function aNumero(v){let s=String(v).replace(/[€\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^\d+(\.\d{1,2})?$/.test(s)?Number(s):NaN}
+function limpia(x){
+  if(!x||typeof x.nombre!=='string'||!x.nombre.trim()||!(Number(x.total)>=0)||!/^\d{4}-\d\d-\d\d$/.test(x.fecha))return null;
+  return {id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),nombre:x.nombre.trim().slice(0,200),tipo:TIPOS[x.tipo]?x.tipo:'coleccion',tienda:String(x.tienda||'').slice(0,60),total:Number(x.total),cant:Math.min(999,Math.max(1,Math.round(Number(x.cant))||1)),fecha:x.fecha,img:segura(x.img),pid:String(x.pid||'')};
+}
+try{const g=JSON.parse(localStorage.getItem('coleccion')||'null');if(g)col={compras:(g.compras||[]).map(limpia).filter(Boolean),presupuesto:Number(g.presupuesto)>0?Number(g.presupuesto):0}}catch{}
+function guardaCol(nueva){
+  try{localStorage.setItem('coleccion',JSON.stringify(nueva))}catch{msg('No se ha podido guardar en este móvil');return false}
+  col=nueva;pintaCol();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});return true;
+}
+function pintaCol(){
+  const suma=l=>l.reduce((s,x)=>s+x.total,0),mes=hoy().slice(0,7),delMes=suma(col.compras.filter(x=>x.fecha.startsWith(mes)));
+  const t=el('div',null,'caja'),n=el('div',null,'caja'),m=el('div',null,'caja todo');
+  t.append(el('div','Total gastado','s'),el('div',euro(suma(col.compras)),'precio'));
+  n.append(el('div','Productos','s'),el('div',String(col.compras.reduce((s,x)=>s+x.cant,0)),'precio'));
+  const f=el('div',null,'fila'),iz=el('div'),b=el('button',col.presupuesto?'Cambiar presupuesto':'Poner presupuesto');
+  iz.append(el('div','Este mes','s'),el('div',euro(delMes),'precio'));f.append(iz,b);m.append(f);
+  if(col.presupuesto){const p=el('progress'),q=col.presupuesto-delMes;p.max=col.presupuesto;p.value=Math.min(delMes,col.presupuesto);p.setAttribute('aria-label','Gastado del presupuesto');if(q<0)p.className='pasado';
+    m.append(p,el('div',q<0?`Te has pasado ${euro(-q)} de ${euro(col.presupuesto)}`:`Te quedan ${euro(q)} de ${euro(col.presupuesto)}`,q<0?'s mal':'s'))}
+  b.onclick=()=>{$('pval').value=col.presupuesto?String(col.presupuesto).replace('.',','):'';$('perr').textContent='';$('pdlg').showModal()};
+  $('resumen').replaceChildren(t,n,m);
+  $('compras').replaceChildren(...[...col.compras].sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(x=>{
+    const c=el('button',null,'compra');c.dataset.t=x.tipo;c.setAttribute('aria-label','Editar '+x.nombre);c.onclick=()=>abreCompra(x);
+    let i=el('div',UNO[x.tipo],'sin');if(x.img){i=el('img');i.src=x.img;i.alt='';i.loading='lazy'}
+    const d=el('div');d.append(el('strong',(x.cant>1?x.cant+' × ':'')+x.nombre),el('div',[x.tienda,x.fecha.split('-').reverse().join('/')].filter(Boolean).join(' · '),'s'));
+    const p=x.pid&&datos.productos.find(y=>y.id===x.pid);if(p)d.append(el('div',p.hay?`Ahora en la tienda: ${euro(p.precio)}`:'Ahora agotado en la tienda','s'));
+    c.append(i,d,el('div',euro(x.total),'precio'));return c}));
+  if(!col.compras.length)$('compras').append(el('p','Aún no has apuntado nada. Añade una compra aquí, o abre un producto y pulsa «Añadir a mi colección».','s'));
+}
+for(const k in TIPOS)$('ctipo').append(new Option(UNO[k],k));
+function abreCompra(x,p){
+  editando=x?{...x}:{img:p?p.img:'',pid:p?p.id:''};
+  $('ctit').textContent=x?'Editar compra':'Añadir una compra';$('cborra').hidden=!x;$('cerr').textContent='';
+  $('cnom').value=x?x.nombre:p?p.nombre:'';$('ctipo').value=x?x.tipo:p?p.tipo:'caja';$('ctienda').value=x?x.tienda:p?nomTienda(p.tienda):'';
+  const v=x?x.total:p?Math.round((p.total==null?p.precio:p.total)*100)/100:'';$('ctotal').value=String(v).replace('.',',');$('ccant').value=x?x.cant:1;$('cfecha').value=x?x.fecha:hoy();
+  $('ctiendas').replaceChildren(...datos.tiendas.map(t=>new Option(t.nombre)),...Object.keys(FUERA).map(n=>new Option(n)));
+  $('cdlg').showModal();
+}
+$('cnueva').onclick=()=>abreCompra();$('cno').onclick=()=>$('cdlg').close();$('pno').onclick=()=>$('pdlg').close();
+$('cform').onsubmit=e=>{e.preventDefault();
+  const total=aNumero($('ctotal').value);if(isNaN(total)){$('cerr').textContent='Escribe un total válido, por ejemplo 49,95';return}
+  const x=limpia({...editando,nombre:$('cnom').value,tipo:$('ctipo').value,tienda:$('ctienda').value.trim(),total,cant:$('ccant').value,fecha:$('cfecha').value});
+  if(!x){$('cerr').textContent='Revisa el nombre y la fecha';return}
+  const nuevo=!editando.id;
+  if(guardaCol({...col,compras:nuevo?[...col.compras,x]:col.compras.map(y=>y.id===x.id?x:y)})){$('cdlg').close();msg(nuevo?'Añadido a tu colección':'Compra actualizada')}};
+$('cborra').onclick=()=>{if(!confirm('¿Borrar esta compra de tu colección?'))return;if(guardaCol({...col,compras:col.compras.filter(y=>y.id!==editando.id)})){$('cdlg').close();msg('Compra borrada')}};
+$('pform').onsubmit=e=>{e.preventDefault();const s=$('pval').value.trim(),n=s?aNumero(s):0;if(isNaN(n)){$('perr').textContent='Escribe una cantidad válida, por ejemplo 100';return}
+  if(guardaCol({...col,presupuesto:n}))$('pdlg').close()};
+$('cexp').onclick=async()=>{
+  if(!col.compras.length){msg('Todavía no hay nada que copiar');return}
+  const nom=`coleccion-pokemon-${hoy()}.json`,f=new File([JSON.stringify(col,null,1)],nom,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+  const a=el('a');a.href=URL.createObjectURL(f);a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg('Copia guardada en Descargas');
+};
+$('cimp').onclick=()=>$('cfile').click();
+$('cfile').onchange=async()=>{const f=$('cfile').files[0];$('cfile').value='';if(!f)return;
+  try{const j=JSON.parse(await f.text()),l=(j.compras||[]).map(limpia).filter(Boolean);if(!l.length)throw 0;
+    const ids=new Set(col.compras.map(x=>x.id)),n=l.filter(x=>!ids.has(x.id));
+    if(guardaCol({compras:[...col.compras,...n],presupuesto:col.presupuesto||(Number(j.presupuesto)>0?Number(j.presupuesto):0)}))msg(n.length?`Compras recuperadas: ${n.length}`:'Ya tenías todas esas compras')}
+  catch{msg('Ese archivo no es una copia de tu colección')}};
+
 function describe(a){
   if(a.producto)return a.nombre||a.producto;
   return [a.exp&&nomExp(a.exp),a.texto&&`«${a.texto}»`,TIPOS[a.tipo],IDIOMAS[a.idioma],a.tienda&&nomTienda(a.tienda)].filter(Boolean).join(' · ');
@@ -264,7 +432,7 @@ function pintaAvisos(){
     else s.textContent='Ahora mismo no está disponible';
     d.append(s);return d;
   }));
-  if(!mios.length)$('avisos').append(el('p','Aún no tienes avisos. En Precios, pulsa «Avisarme» en un producto, o busca algo y crea un aviso para todas las tiendas.','s'));
+  if(!mios.length)$('avisos').append(el('p','Aún no tienes avisos. En Precios, pulsa la campana de un producto, o busca algo y crea un aviso para todas las tiendas.','s'));
 }
 function pintaAjustes(){
   $('estadoClave').textContent=clave()?'Hay una clave guardada en este móvil.':'Todavía no hay clave: puedes ver precios, pero no guardar avisos.';
@@ -320,7 +488,7 @@ $('fclave').onsubmit=async e=>{e.preventDefault();const c=$('clave').value.trim(
   if(enGit)try{alertas=(await leeAvisos()).lista;pintaAvisos();msg('Clave guardada: funciona')}catch(x){msg(x.message)}};
 $('borraClave').onclick=()=>{try{localStorage.removeItem('clave')}catch{}pintaAjustes();msg('Clave olvidada')};
 
-function ve(v){for(const x of ['precios','avisos','ajustes'])$('v-'+x).hidden=x!==v;
+function ve(v){for(const x of ['precios','avisos','coleccion','ajustes'])$('v-'+x).hidden=x!==v;
   document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ve(b.dataset.v));
 for(const id of ['q','exp','tipo','idioma','tienda','orden','hay'])$(id).addEventListener('input',()=>{limite=50;pinta()});
@@ -339,13 +507,13 @@ async function carga(){
     $('exp').value=ex;
   }catch{$('cuando').textContent='No se han podido cargar los precios';$('cuando').className='mal'}
   try{alertas=enGit&&clave()?(await leeAvisos()).lista:await(await fetch(RAW+'datos/alertas.json',{cache:'no-cache'})).json()}catch(e){if(clave())msg(e.message)}
-  pinta();pintaAvisos();pintaAjustes();
+  pinta();pintaAvisos();pintaAjustes();pintaCol();
 }
 carga();
 let ultima=Date.now();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ultima>600000){ultima=Date.now();carga()}});
 if(location.hash==='#bajadas')$('orden').value='bajada';
-if(location.hash)ve(({'#avisos':'avisos','#ajustes':'ajustes'})[location.hash]||'precios');
+if(location.hash)ve(({'#avisos':'avisos','#ajustes':'ajustes','#coleccion':'coleccion'})[location.hash]||'precios');
 </script>
 </body>
 </html>
