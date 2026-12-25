@@ -1,18 +1,18 @@
-{"actualizado":1798149072,"tiendas":[
-{"id":"pokemillon","nombre":"Pokemillon","url":"https://www.pokemillon.com","leida":1798149072,"error":"","envio":{"coste":3.9,"gratis":180,"desde":true}},
-{"id":"tigercards","nombre":"Tiger Cards","url":"https://www.tigercards.es","leida":1798149072,"error":"","envio":{"coste":4.95,"gratis":125}},
-{"id":"latiendadelascartas","nombre":"La Tienda de las Cartas","url":"https://latiendadelascartas.com","leida":1798149072,"error":"","envio":null},
-{"id":"cardzone","nombre":"CardZone","url":"https://www.cardzone.es","leida":1798149072,"error":"","envio":{"coste":4.95,"gratis":200}},
-{"id":"toyplanet","nombre":"Toy Planet","url":"https://www.toyplanet.com","leida":1798149072,"error":"","envio":{"coste":4.95,"gratis":50,"minimo":10}},
+{"actualizado":1798161729,"tiendas":[
+{"id":"pokemillon","nombre":"Pokemillon","url":"https://www.pokemillon.com","leida":1798161729,"error":"","envio":{"coste":3.9,"gratis":180,"desde":true}},
+{"id":"tigercards","nombre":"Tiger Cards","url":"https://www.tigercards.es","leida":1798161729,"error":"","envio":{"coste":4.95,"gratis":125}},
+{"id":"latiendadelascartas","nombre":"La Tienda de las Cartas","url":"https://latiendadelascartas.com","leida":1798161729,"error":"","envio":null},
+{"id":"cardzone","nombre":"CardZone","url":"https://www.cardzone.es","leida":1798161729,"error":"","envio":{"coste":4.95,"gratis":200}},
+{"id":"toyplanet","nombre":"Toy Planet","url":"https://www.toyplanet.com","leida":1798161729,"error":"","envio":{"coste":4.95,"gratis":50,"minimo":10}},
 {"id":"mundodistorsion","nombre":"Mundo Distorsión","url":"https://mundodistorsion.es","leida":1797410285,"error":"Response status code does not indicate success: 403 (Forbidden).","envio":null},
-{"id":"supercollectors","nombre":"SuperCollectors","url":"https://www.supercollectors.es","leida":1798149072,"error":"","envio":null},
-{"id":"gracianocards","nombre":"Gracianocards","url":"https://gracianocards.com","leida":1798149072,"error":"","envio":{"coste":4.9,"gratis":150}},
-{"id":"odisseygames","nombre":"OdisseyGames","url":"https://odisseygames.com","leida":1798149072,"error":"","envio":{"coste":4.99}},
-{"id":"jjcollection","nombre":"JJCollection","url":"https://www.jjcollection.es","leida":1798149072,"error":"","envio":{"gratis":150}},
-{"id":"factorycards","nombre":"Factory Cards","url":"https://factorycardstcg.com","leida":1798149072,"error":"","envio":{"coste":5,"gratis":200}},
-{"id":"pokezilla","nombre":"Pokezilla","url":"https://pokezilla.com","leida":1798149072,"error":"","envio":{"gratis":250}},
-{"id":"pokedealtcg","nombre":"PokeDealTCG","url":"https://www.pokedealtcg.es","leida":1798149072,"error":"","envio":null},
-{"id":"centraltcg","nombre":"Central TCG","url":"https://centraltcg.com","leida":1798149072,"error":"","envio":{"gratis":150}}
+{"id":"supercollectors","nombre":"SuperCollectors","url":"https://www.supercollectors.es","leida":1798161729,"error":"","envio":null},
+{"id":"gracianocards","nombre":"Gracianocards","url":"https://gracianocards.com","leida":1798161729,"error":"","envio":{"coste":4.9,"gratis":150}},
+{"id":"odisseygames","nombre":"OdisseyGames","url":"https://odisseygames.com","leida":1798161729,"error":"","envio":{"coste":4.99}},
+{"id":"jjcollection","nombre":"JJCollection","url":"https://www.jjcollection.es","leida":1798161729,"error":"","envio":{"gratis":150}},
+{"id":"factorycards","nombre":"Factory Cards","url":"https://factorycardstcg.com","leida":1798161729,"error":"","envio":{"coste":5,"gratis":200}},
+{"id":"pokezilla","nombre":"Pokezilla","url":"https://pokezilla.com","leida":1798161729,"error":"","envio":{"gratis":250}},
+{"id":"pokedealtcg","nombre":"PokeDealTCG","url":"https://www.pokedealtcg.es","leida":1798161729,"error":"","envio":null},
+{"id":"centraltcg","nombre":"Central TCG","url":"https://centraltcg.com","leida":1798161729,"error":"","envio":{"gratis":150}}
 ],"expansiones":[
 {"id":"terastal","nombre":"Terastal Festival / Gathering","grupo":"asia"},
 {"id":"30aniversario","nombre":"30 Aniversario","grupo":"int"},
