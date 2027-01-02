@@ -1,4 +1,4 @@
-{"actualizado":1798840121,"tiendas":[
+{"actualizado":1798852592,"tiendas":[
 {"id":"pokemillon","nombre":"Pokemillon","url":"https://www.pokemillon.com","leida":1798830079,"error":"Response status code does not indicate success: 429 (Too Many Requests).","envio":{"coste":3.9,"gratis":180,"desde":true}},
 {"id":"tigercards","nombre":"Tiger Cards","url":"https://www.tigercards.es","leida":1798830079,"error":"Response status code does not indicate success: 429 (Too Many Requests).","envio":{"coste":4.95,"gratis":125}},
 {"id":"latiendadelascartas","nombre":"La Tienda de las Cartas","url":"https://latiendadelascartas.com","leida":1798830079,"error":"Response status code does not indicate success: 429 (Too Many Requests).","envio":null},
@@ -7,7 +7,7 @@
 {"id":"mundodistorsion","nombre":"Mundo Distorsión","url":"https://mundodistorsion.es","leida":1797410285,"error":"Response status code does not indicate success: 403 (Forbidden).","envio":null},
 {"id":"supercollectors","nombre":"SuperCollectors","url":"https://www.supercollectors.es","leida":1798830079,"error":"Conversion from JSON failed with error: Unexpected character encountered while parsing value: <. Path '', line 0, position 0.","envio":null},
 {"id":"gracianocards","nombre":"Gracianocards","url":"https://gracianocards.com","leida":1798830079,"error":"Conversion from JSON failed with error: Unexpected character encountered while parsing value: <. Path '', line 0, position 0.","envio":{"coste":4.9,"gratis":150}},
-{"id":"odisseygames","nombre":"OdisseyGames","url":"https://odisseygames.com","leida":1798840121,"error":"","envio":{"coste":4.99}},
+{"id":"odisseygames","nombre":"OdisseyGames","url":"https://odisseygames.com","leida":1798852592,"error":"","envio":{"coste":4.99}},
 {"id":"jjcollection","nombre":"JJCollection","url":"https://www.jjcollection.es","leida":1798830079,"error":"Response status code does not indicate success: 429 (Too Many Requests).","envio":{"gratis":150}},
 {"id":"factorycards","nombre":"Factory Cards","url":"https://factorycardstcg.com","leida":1798830079,"error":"Response status code does not indicate success: 429 (Too Many Requests).","envio":{"coste":5,"gratis":200}},
 {"id":"pokezilla","nombre":"Pokezilla","url":"https://pokezilla.com","leida":1798830079,"error":"Response status code does not indicate success: 429 (Too Many Requests).","envio":{"gratis":250}},
